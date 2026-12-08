@@ -27,6 +27,7 @@ h1,h2,h3{margin:0;text-wrap:balance}h1,h2{font-family:var(--d);font-weight:500;l
 p{margin:0}
 .in{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
 section{position:relative;padding-block:clamp(72px,11vw,150px)}
+.gap3d+section,.gap3d+style+section{padding-top:clamp(24px,4vw,56px)}
 h2{font-size:clamp(36px,5.4vw,66px)}
 .lead{color:var(--mute);font-size:17px;max-width:48ch;margin-top:18px}
 .hand{font-family:"Marck Script",cursive;font-size:26px;line-height:1.1;color:var(--gold);display:inline-block;transform:rotate(-4deg)}
@@ -37,6 +38,7 @@ h2{font-size:clamp(36px,5.4vw,66px)}
 .btn svg{width:20px;height:20px;flex:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .r{will-change:transform}
+.gap3d{position:relative;height:clamp(120px,16vw,200px);pointer-events:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(max-width:820px){section{padding-block:72px}h2{font-size:clamp(34px,9.6vw,46px)}.lead{font-size:16px;margin-top:14px}}
@@ -143,6 +145,7 @@ h2{font-size:clamp(36px,5.4vw,66px)}
  </div>
 </section>
 
+<div class="gap3d" data-k="chain" aria-hidden="true"></div>
 <style>
 .railwrap{position:relative;margin-top:40px}
 .rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -184,6 +187,7 @@ h2{font-size:clamp(36px,5.4vw,66px)}
  </div>
 </section>
 
+<div class="gap3d" data-k="knot" aria-hidden="true"></div>
 <style>
 .idea{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .idea .pic{position:relative}
@@ -205,6 +209,7 @@ h2{font-size:clamp(36px,5.4vw,66px)}
  </div>
 </section>
 
+<div class="gap3d" data-k="chain" aria-hidden="true"></div>
 <style>
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:center}
 .about .ph{position:relative}
@@ -231,6 +236,7 @@ h2{font-size:clamp(36px,5.4vw,66px)}
  </div>
 </section>
 
+<div class="gap3d" data-k="rings" aria-hidden="true"></div>
 <style>
 .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
 .mem{padding:22px;border-radius:24px;background:rgba(18,18,24,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px var(--line)}
@@ -270,6 +276,7 @@ h2{font-size:clamp(36px,5.4vw,66px)}
  </div>
 </section>
 
+<div class="gap3d" data-k="chain" aria-hidden="true"></div>
 <style>
 .how{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:h}
 .how li{counter-increment:h;position:relative;padding:22px;border-radius:22px;background:rgba(18,18,24,.78);box-shadow:inset 0 0 0 1px var(--line)}
@@ -334,6 +341,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
  </div>
 </section>
 
+<div class="gap3d" data-k="gem" aria-hidden="true"></div>
 <style>
 .faq{margin-top:32px;border-top:1px solid var(--line);max-width:820px}
 .faq details{border-bottom:1px solid var(--line)}
@@ -368,6 +376,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 </style>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Фото"><span class="cnt" id="lbN"></span><img id="lbImg" alt=""><button class="x" type="button" aria-label="Закрыть">×</button><button class="pv" type="button" aria-label="Предыдущее фото"><svg><use href="#i-l"/></svg></button><button class="nx" type="button" aria-label="Следующее фото"><svg><use href="#i-r"/></svg></button></div>
 
+<div class="gap3d" data-k="chain" aria-hidden="true"></div>
 <style>
 .bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .tel{display:inline-block;margin-top:24px;font:500 clamp(28px,3.4vw,40px)/1.1 var(--d);white-space:nowrap;text-decoration:none}
@@ -614,9 +623,11 @@ const geo=new THREE.TorusGeometry(.5,.12,18,56);geo.scale(1,1.6,1);
 const PITCH=1.32,MAXN=240;
 function makeChain(){const m=new THREE.InstancedMesh(geo,mat,MAXN);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.count=0;m.frustumCulled=false;scene.add(m);return {mesh:m,curve:null,n:0,s:1}}
 const A=makeChain(),B=makeChain();
+const gapChains=[];const gapObjs=[];
+const ringGeo=new THREE.TorusGeometry(.7,.13,24,80),knotGeo=new THREE.TorusKnotGeometry(.6,.2,160,22,2,3),gemGeo=new THREE.OctahedronGeometry(.85,0);
 let uPP=.01,W=1,H=1;
 const X=px=>(px-W/2)*uPP,Y=py=>-(py-H/2)*uPP;
-function setCurve(c,pts){c.curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(X(p[0]),Y(p[1]),p[2]||0)),false,'catmullrom',.5);const L=c.curve.getLength();c.n=Math.min(MAXN,Math.max(12,Math.round(L/(PITCH*.62))));c.n+=c.n%2;c.s=L/(c.n*PITCH);c.mesh.count=c.n}
+function setCurve(c,pts,k=.62){c.curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(X(p[0]),Y(p[1]),p[2]||0)),false,'catmullrom',.5);const L=c.curve.getLength();c.n=Math.min(MAXN,Math.max(12,Math.round(L/(PITCH*k))));c.n+=c.n%2;c.s=L/(c.n*PITCH);c.mesh.count=c.n}
 
 /* плавающие хромовые фигуры */
 const shapesGeo=[new THREE.TorusKnotGeometry(.55,.18,140,20),new THREE.SphereGeometry(.6,40,28),new THREE.TorusGeometry(.62,.2,24,64),new THREE.IcosahedronGeometry(.7,0),new THREE.OctahedronGeometry(.7,0)];
@@ -638,6 +649,24 @@ function layout(){
  let j=0;
  if(!mob)for(const s of secs){const r=s.getBoundingClientRect(),y=r.top+top+r.height*.3;const side=j%2;const z=-2-(j%3)*2.2;const sc=mob?.55:1.1+(j%2)*.3;
   const m=new THREE.Mesh(shapesGeo[j%shapesGeo.length],mat);m.position.set(X(mob?W*.94:(side?W*.94:W*.06)),Y(y),z);m.scale.setScalar(sc);scene.add(m);shapes.push({m,sp:.25+(j%3)*.12,ph:j*1.7,y0:m.position.y});j++}
+ /* паузы между блоками: провисающие цепи и вращающиеся фигуры там, где нет текста */
+ gapObjs.forEach(o=>scene.remove(o.m));gapObjs.length=0;
+ let ci=0;
+ document.querySelectorAll('.gap3d').forEach(g=>{
+  const r=g.getBoundingClientRect(),cy=r.top+top+r.height/2,k=g.dataset.k,hh=r.height;
+  if(k==='chain'){
+   let c=gapChains[ci];if(!c){c=makeChain();gapChains.push(c)}
+   const sag=hh*.32,y0=cy-hh*.22,dir=ci%2?1:-1;
+   setCurve(c,[[-40,y0+dir*hh*.08,0],[W*.5,y0+sag,.6],[W+40,y0-dir*hh*.08,0]],mob?.36:.42);
+   c.dir=dir;ci++;return;
+  }
+  const add=(geo,x,s,sp,ph,tilt)=>{const m=new THREE.Mesh(geo,mat);m.position.set(X(x),Y(cy),0);m.scale.setScalar(s);m.rotation.z=tilt||0;scene.add(m);gapObjs.push({m,sp,ph,y0:m.position.y})};
+  const s=mob?.62:.9;
+  if(k==='knot')add(knotGeo,W*.5,s,.5,0);
+  if(k==='gem'){add(gemGeo,W*.5,s*.9,.6,1);add(gemGeo,W*.5-(mob?110:220),s*.42,.9,2);add(gemGeo,W*.5+(mob?110:220),s*.42,.9,3)}
+  if(k==='rings'){add(ringGeo,W*.5-(mob?32:46),s,.45,0,.5);add(ringGeo,W*.5+(mob?32:46),s,-.45,1.6,-.5)}
+ });
+ for(let j2=ci;j2<gapChains.length;j2++)gapChains[j2].mesh.count=0;
 }
 layout();
 let lt;const relayout=()=>{clearTimeout(lt);lt=setTimeout(layout,150)};
@@ -656,6 +685,8 @@ function tick(now){
  camera.position.y=-sy*uPP;
  const docH=Math.max(1,document.documentElement.scrollHeight);
  place(A,-(sy/docH)*.35-time*.003);place(B,0);
+ gapChains.forEach(c=>{if(c.mesh.count)place(c,(c.dir||1)*(time*.012+sy*.00025))});
+ for(const o of gapObjs){o.m.rotation.x=time*o.sp+o.ph+sy*.003;o.m.rotation.y=time*o.sp*.7+sy*.002;o.m.position.y=o.y0+Math.sin(time*.8+o.ph)*.12}
  for(const s of shapes){s.m.rotation.x=time*s.sp+s.ph+sy*.002;s.m.rotation.y=time*s.sp*.8+sy*.0015;s.m.position.y=s.y0+Math.sin(time*.6+s.ph)*.25+vel*uPP*.6}
  if(frame%6===0)pickLight();
  const d=Math.abs(cur.r-target.r)+Math.abs(cur.g-target.g)+Math.abs(cur.b-target.b);
