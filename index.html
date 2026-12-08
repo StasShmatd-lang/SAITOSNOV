@@ -185,7 +185,7 @@ section:has(+.gap3d){padding-bottom:clamp(20px,3vw,40px)}
     <figure class="fm r"><img src="img/game.webp" alt="Гость выполняет задание с экрана на корпоративе, Станислав ведёт" loading="lazy" style="object-position:60% 45%"><figcaption><h3>Корпоративы</h3><p>Согласую программу с руководством и HR, держу тайминг, юмор без пошлости.</p><small>Новый год · день компании · тимбилдинг · презентации</small></figcaption></figure>
     <figure class="fm r"><img src="img/arch.webp" alt="Станислав ведёт выездную регистрацию у арки" loading="lazy" style="object-position:50% 40%"><figcaption><h3>Свадьбы</h3><p>Ваша история вместо конкурсов из 2010-го. Трогательно на регистрации, весело на банкете.</p><small>Выездная регистрация · банкет · вечеринка</small></figcaption></figure>
     <figure class="fm r"><img src="img/azhara-s.webp" alt="Станислав с микрофоном у праздничного стола, гостья смеётся" loading="lazy"><figcaption><h3>Юбилеи и дни рождения</h3><p>Тёплый вечер про героя, где каждый тост в тему, а родные не сидят без дела.</p><small>Юбилеи · дни рождения · выпускные</small></figcaption></figure>
-    <figure class="fm r"><img src="img/petfest.webp" alt="Станислав ведёт PetFest с микрофоном" loading="lazy" style="object-position:40% 25%"><figcaption><h3>Форумы и события</h3><p>Открытие, связки между спикерами и артистами, работа с большой площадкой.</p><small>Конференции · фестивали · городские праздники</small></figcaption></figure>
+    <figure class="fm r"><img src="img/stage-mic.webp" alt="Станислав с микрофоном на сцене форума" loading="lazy" style="object-position:57% 30%"><figcaption><h3>Форумы и события</h3><p>Открытие, связки между спикерами и артистами, работа с большой площадкой.</p><small>Конференции · фестивали · городские праздники</small></figcaption></figure>
    </div>
    <div class="rnav"><button type="button" data-rail="fmRail" data-d="-1" aria-label="Назад"><svg><use href="#i-l"/></svg></button><button type="button" data-rail="fmRail" data-d="1" aria-label="Вперёд"><svg><use href="#i-r"/></svg></button></div>
   </div>
@@ -206,7 +206,7 @@ section:has(+.gap3d){padding-bottom:clamp(20px,3vw,40px)}
 </style>
 <section id="idea" data-bg="knot" data-light="#ff5a4a" style="padding-top:0">
  <div class="in idea">
-  <div class="pic r"><img src="img/grisha-s.webp" alt="Гости дурачатся вместе на празднике" loading="lazy"><span class="hand">моя фишка</span></div>
+  <div class="pic r"><img src="img/stage-team.webp" alt="Станислав с участниками на сцене после шоу" loading="lazy" style="object-position:50% 50%"><span class="hand">моя фишка</span></div>
   <div>
    <h2 class="r">Игры про ваших гостей</h2>
    <p class="lead r">Перед вечером собираю истории и фото гостей и превращаю их в игры на экране. Шучу так, чтобы смеялся и герой шутки. Всё показываю заранее, лишнее убираем.</p>
@@ -501,7 +501,7 @@ const IA=[
 const picked=[];
 
 /* фото: кнопка + просмотр со свайпом */
-const G=[['toss','Гостя подбрасывают на свадьбе в горах'],['arch','Выездная регистрация у арки'],['game','Игра с экрана на корпоративе'],['petfest','PetFest: Станислав на сцене'],['kiss-s','Поцелуй молодожёнов на террасе'],['tsb-s','Станислав у неоновой стены'],['terrace-s','Гости свадьбы на террасе в горах'],['artdays','Станислав на Art Days'],['ceremony-s','Выездная регистрация в горах'],['azhara-s','Тост у праздничного стола'],['mountains-s','Станислав ведёт на фоне гор'],['grisha-s','Гости на дне рождения'],['national-s','Станислав в национальной рубашке'],['hall-s','Банкетный зал с люстрой'],['bellboy','Станислав на тележке с чемоданами'],['mics','Станислав среди микрофонов']];
+const G=[['stage-team','Финал шоу на сцене'],['stage-mic','Станислав ведёт форум'],['toss','Гостя подбрасывают на свадьбе в горах'],['arch','Выездная регистрация у арки'],['game','Игра с экрана на корпоративе'],['petfest','PetFest: Станислав на сцене'],['kiss-s','Поцелуй молодожёнов на террасе'],['tsb-s','Станислав у неоновой стены'],['terrace-s','Гости свадьбы на террасе в горах'],['artdays','Станислав на Art Days'],['ceremony-s','Выездная регистрация в горах'],['azhara-s','Тост у праздничного стола'],['mountains-s','Станислав ведёт на фоне гор'],['grisha-s','Гости на дне рождения'],['national-s','Станислав в национальной рубашке'],['hall-s','Банкетный зал с люстрой'],['bellboy','Станислав на тележке с чемоданами'],['mics','Станислав среди микрофонов']];
 const pre=new Set();const preload=i=>{const f=G[(i+G.length)%G.length][0];if(pre.has(f))return;pre.add(f);const im=new Image();im.src=`img/${f}.webp`};
 let li=0;const lb=$('lb');
 const showLb=i=>{li=(i+G.length)%G.length;$('lbImg').src=`img/${G[li][0]}.webp`;$('lbImg').alt=G[li][1];$('lbN').textContent=`${li+1} / ${G.length}`;lb.classList.add('on');document.body.style.overflow='hidden';preload(li+1);preload(li-1)};
