@@ -630,13 +630,13 @@ function layout(){
  setCurve(B,[[pr,-160],[pr+4,heroH*.35],[pr-6,heroH*(mob?.6:.8)]]);
  const pts=[[pl,-160],[mob?W*.05:pl+4,heroH*.45],[mob?W*.025:pl-10,heroH*.95]];
  const secs=[...document.querySelectorAll('main section:not(.hero):not(.final):not(.partners)')];let k=0;
- for(const s of secs){const r=s.getBoundingClientRect(),y0=r.top+top,y1=y0+r.height,step=mob?440:580;for(let y=y0+step*.4;y<y1;y+=step){const side=k++%2;pts.push([mob?(side?W*.015:W*.035):(side?W*.955:W*.975),y,mob?-4:-1.5])}}
- pts.push([mob?W*.02:W*.97,docH+260,-2]);
+ if(!mob)for(const s of secs){const r=s.getBoundingClientRect(),y0=r.top+top,y1=y0+r.height,step=mob?440:580;for(let y=y0+step*.4;y<y1;y+=step){const side=k++%2;pts.push([mob?(side?W*.015:W*.035):(side?W*.955:W*.975),y,mob?-4:-1.5])}}
+ if(mob)pts.push([W*.01,heroH*1.08,-1]);else pts.push([W*.97,docH+260,-2]);
  setCurve(A,pts);
  /* фигуры: по краям секций, на разной глубине для параллакса */
  shapes.forEach(s=>scene.remove(s.m));shapes.length=0;
  let j=0;
- for(const s of secs){const r=s.getBoundingClientRect(),y=r.top+top+r.height*.3;const side=j%2;const z=-2-(j%3)*2.2;const sc=mob?.55:1.1+(j%2)*.3;
+ if(!mob)for(const s of secs){const r=s.getBoundingClientRect(),y=r.top+top+r.height*.3;const side=j%2;const z=-2-(j%3)*2.2;const sc=mob?.55:1.1+(j%2)*.3;
   const m=new THREE.Mesh(shapesGeo[j%shapesGeo.length],mat);m.position.set(X(mob?W*.94:(side?W*.94:W*.06)),Y(y),z);m.scale.setScalar(sc);scene.add(m);shapes.push({m,sp:.25+(j%3)*.12,ph:j*1.7,y0:m.position.y});j++}
 }
 layout();
