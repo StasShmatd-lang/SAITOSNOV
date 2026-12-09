@@ -85,7 +85,8 @@ section:has(+.gap3d){padding-bottom:clamp(20px,3vw,40px)}
 <main>
 <style>
 .hero{min-height:100svh;display:grid;align-items:center;padding-block:110px 64px}
-.photo{position:absolute;z-index:0;top:0;bottom:0;right:max(4vw,16px);width:min(42vw,600px)}
+.hero>.in{width:100%}
+.photo{position:absolute;z-index:0;top:0;bottom:0;right:max(4vw,16px,calc((100vw - 1240px)/2));width:min(42vw,600px)}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask:linear-gradient(180deg,#000 62%,transparent 97%);mask:linear-gradient(180deg,#000 62%,transparent 97%)}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),transparent 18%,transparent 82%,var(--bg))}
 .photo .hand{position:absolute;left:6%;bottom:12%;z-index:2;font-size:28px}
